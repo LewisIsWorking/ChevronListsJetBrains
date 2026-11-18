@@ -49,6 +49,7 @@
 - **Timers.** *CL: Start Item Timer* and *CL: Stop Item Timer* stamp the time spent on an item. *CL: Start Section Timer* and *CL: Stop Section Timer* report how long a section ran. *CL: Start Focus Timer* counts down from a new setting. Running timers show in the status bar, and clicking it stops one.
 - **Jump history.** *CL: Jump Back* returns to where the last header jump started, and the place follows its text as the file changes. *CL: Show Jump History* lists the last ten jumps, and *CL: Show Recent Sections* lists the sections they left.
 - **Focus Mode dimming.** *CL: Toggle Focus Mode (Dim)* dims every section except the caret's and follows the caret as it moves; toggle again to undim. The JB-native counterpart of the VS Code extension's focus-mode dimming (the fold-based *CL: Focus on Section* already existed).
+- **Reading Mode.** *CL: Reading Mode* opens the current file as the styled standalone HTML page in the system browser. The JB-native counterpart of the VS Code extension's reading-mode webview; re-invoke after edits to refresh the page.
 - **Expand Snippet.** *CL: Expand Snippet* turns `chl` or `chn` before the caret into a new section with a bullet or numbered list. Tab moves through its fields.
 ### Fixed
 - *CL: Toggle Done* finds a checkbox that follows a priority or star, instead of adding a second one.
