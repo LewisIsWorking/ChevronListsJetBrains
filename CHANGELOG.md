@@ -49,6 +49,7 @@
 - **Quick Capture.** *CL: Quick Capture* asks for a section of the file and some text, and adds the text as a new item at the end of that section.
 - **Timers.** *CL: Start Item Timer* and *CL: Stop Item Timer* stamp the time spent on an item. *CL: Start Section Timer* and *CL: Stop Section Timer* report how long a section ran. *CL: Start Focus Timer* counts down from a new setting. Running timers show in the status bar, and clicking it stops one.
 - **Jump history.** *CL: Jump Back* returns to where the last header jump started, and the place follows its text as the file changes. *CL: Show Jump History* lists the last ten jumps, and *CL: Show Recent Sections* lists the sections they left.
+- **Colour Theme picker.** *CL: Colour Theme* (right-click menu) lists the 13 colour presets and applies the chosen one immediately, without opening Settings. Ported from the VS Code extension's `switchColourPreset` command.
 - **Expand Snippet.** *CL: Expand Snippet* turns `chl` or `chn` before the caret into a new section with a bullet or numbered list. Tab moves through its fields.
 - **Set Anthropic API Key.** *CL: Set Anthropic API Key* (right-click menu) saves or removes the Anthropic API key in the IDE password safe for the AI commands. Ported from the VS Code extension.
 ### Fixed
