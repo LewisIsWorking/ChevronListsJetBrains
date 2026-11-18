@@ -100,6 +100,10 @@
                 providerId="chevronlists.sectionSummary" bundle="messages.ChevronListsBundle"
                 nameKey="inlay.sectionSummary.name" descriptionKey="inlay.sectionSummary.description"
                 implementationClass="com.lewisisworking.chevronlists.SectionSummaryInlayProvider"/>
+        <codeInsight.declarativeInlayProvider language="Markdown" isEnabledByDefault="true" group="OTHER_GROUP"
+                providerId="chevronlists.checklistProgress" bundle="messages.ChevronListsBundle"
+                nameKey="inlay.checklistProgress.name" descriptionKey="inlay.checklistProgress.description"
+                implementationClass="com.lewisisworking.chevronlists.ChecklistProgressInlayProvider"/>
         <lang.foldingBuilder language="Markdown" order="first"
                    implementationClass="com.lewisisworking.chevronlists.ChevronFoldingBuilder"/>
         <copyPastePreProcessor
