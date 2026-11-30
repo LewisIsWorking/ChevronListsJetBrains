@@ -16,6 +16,7 @@
 - **Sort by priority, votes and due date.** *CL: Sort by Priority*, *CL: Sort Items by Votes* and *CL: Sort by Due Date* (right-click menu) sort the caret section like *CL: Sort Items A to Z*: each item keeps its children, notes stay put, and numbers stay in position. Ported from the VS Code extension.
 - **Dates, numbering and selection.** *CL: Set Due Date* takes an ISO date, a weekday, +N days, today, tomorrow, next week or next month. *CL: Insert Date Stamp* adds today's date at every caret. *CL: Fix Numbering* renumbers every list in the document. *CL: Select Section Items* puts a caret on every item of the section. Ported from the VS Code extension.
 - **Section-wide marker commands and votes.** *CL: Mark All Items Done*, *Mark All Items Undone*, *Remove All Checkboxes*, *Clear All Due Dates*, *Clear All Priority*, *Strip Comments from Section* and *Strip All Metadata* work on the whole section. *CL: Add Vote* and *CL: Remove Vote* change the item at the caret. Ported from the VS Code extension.
+- **Promote/Demote carry nested children.** *CL: Promote Item* and *CL: Demote Item* now move nested child items with the caret item (no selection), matching the VS Code extension's Tab/Shift-Tab behavior for indenting item trees.
 - **Merge, split, section sort and text styles.** *CL: Merge Item with Next* and *CL: Split Item at Cursor* keep a numbered list in sequence. *CL: Sort All Sections A to Z* and *Z to A* move whole sections. *CL: Bold Text*, *Italic Text*, *Mono Text*, *Strikethrough Text* and *Underline Text* toggle a style on the selection or the word at the caret. Ported from the VS Code extension.
 - **Copy Section as HTML, JSON and CSV Row.** Ported from the VS Code extension.
 - **Rebase, offset and restart numbered lists, and wrap item text.** *CL: Rebase List From Here*, *CL: Offset List Numbers* (all or nothing if any number would go below 1), *CL: Set List Start Number* and *CL: Wrap Item Text*. Ported from the VS Code extension.
@@ -57,6 +58,8 @@
 - **Nesting breakdown.** *CL: Show Nesting Breakdown* (right-click menu) shows how many items sit at each chevron depth in the caret section. Ported from the VS Code extension.
 - **Tip of the Day.** *CL: Show Tip of the Day* (right-click menu) shows a rotating tip, with Try It, Next Tip and Don't Show Again buttons; a tip also shows on project open until dismissed. Ported from the VS Code extension.
 - **Pinned sections.** *CL: Toggle Pin* (right-click menu) pins the caret section by name, and *CL: Filter Pinned Sections* jumps to one from a searchable list. Ported from the VS Code extension.
+- **Colour Theme picker.** *CL: Colour Theme* (right-click menu) lists the 13 colour presets and applies the chosen one immediately, without opening Settings. Ported from the VS Code extension's `switchColourPreset` command.
+- **Set Anthropic API Key.** *CL: Set Anthropic API Key* (right-click menu) saves or removes the Anthropic API key in the IDE password safe for the AI commands. Ported from the VS Code extension.
 ### Fixed
 - *CL: Toggle Done* finds a checkbox that follows a priority or star, instead of adding a second one.
 - *CL: Copy Section as JSON* reports items starred or flagged with the emoji markers.
