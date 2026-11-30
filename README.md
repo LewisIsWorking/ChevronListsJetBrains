@@ -34,7 +34,7 @@ Current version: **0.19.0**. See [CHANGELOG.md](CHANGELOG.md) for the history.
 Owner: IDE Plugins (Chevron Lists) · Status: active · Updated: 2026-11-30
 
 ## Tracker
-- [ ] JB-native inlay hints for item age, section summaries, checklist progress and word goals
+- [x] JB-native inlay hints for item age, section summaries, checklist progress and word goals (#85)
 - [ ] Navigation parity for item-count badges, nesting breakdown, tips and pinned sections
 - [ ] Editing parity for API-key setup, nested promote/demote and colour-theme selection
 - [ ] Viewing parity for focus dimming and browser reading mode
