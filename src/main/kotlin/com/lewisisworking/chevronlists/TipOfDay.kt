@@ -16,6 +16,7 @@ import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.actionSystem.ActionPlaces
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
+import com.intellij.openapi.actionSystem.ex.ActionUtil
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.startup.ProjectActivity
 
@@ -42,7 +43,8 @@ private fun showTip(project: Project, index: Int) {
             // Runs in the focused editor's context, so editor actions act where the caret is
             DataManager.getInstance().getDataContextFromFocusAsync().onSuccess { dataContext ->
                 val event = AnActionEvent.createFromAnAction(action, null, ActionPlaces.UNKNOWN, dataContext)
-                ActionManager.getInstance().tryToExecute(action, event, null, ActionPlaces.UNKNOWN, true)
+                ActionUtil.updateAction(action, event)
+                ActionUtil.performAction(action, event)
             }
         })
     }

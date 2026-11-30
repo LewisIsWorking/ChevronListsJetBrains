@@ -18,9 +18,7 @@ class TipActionInvocationTest {
             "TipOfDay must invoke actions through the IntelliJ action system, not AnAction.actionPerformed",
             Regex("""\baction\.actionPerformed\s*\(""").containsMatchIn(source)
         )
-        assertTrue(
-            "TipOfDay must use ActionManager.tryToExecute",
-            source.contains("ActionManager.getInstance().tryToExecute")
-        )
+        assertTrue("TipOfDay must update through ActionUtil", source.contains("ActionUtil.updateAction"))
+        assertTrue("TipOfDay must perform through ActionUtil", source.contains("ActionUtil.performAction"))
     }
 }
