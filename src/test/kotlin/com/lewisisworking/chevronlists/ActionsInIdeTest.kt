@@ -154,6 +154,7 @@ class ActionsInIdeTest : BasePlatformTestCase() {
         assertNotNull(ActionManager.getInstance().getAction("ChevronLists.QuickStats"))
         assertNotNull(ActionManager.getInstance().getAction("ChevronLists.ShowStatistics"))
         assertNotNull(ActionManager.getInstance().getAction("ChevronLists.ShowKanban"))
+        assertNotNull(ActionManager.getInstance().getAction("ChevronLists.ShowDependencyGraph"))
     }
 
     // AI assist (a real request needs a key and the network)

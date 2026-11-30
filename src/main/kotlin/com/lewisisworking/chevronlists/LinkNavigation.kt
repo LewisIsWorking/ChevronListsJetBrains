@@ -11,7 +11,7 @@ data class FileLinkTarget(val filename: String, val section: String?)
 
 private val ANY_LINK       = Regex("""\[\[([^]]+)]]""")
 private val FILE_LINK      = Regex("""\[\[file:([^]#]+)(?:#([^]]+))?]]""")
-private val DEPENDS        = Regex("""^>>depends:(.+)$""")
+internal val DEPENDS      = Regex("""^>>depends:(.+)$""")
 private val STRUCK         = Regex("""~~([^~]+)~~""")
 private val COLOUR_LABEL   = Regex("""\{(?:red|green|blue|yellow|orange|purple)}\s*""", RegexOption.IGNORE_CASE)
 private val DUE_MARK       = Regex("""@(\d{4}-\d{2}-\d{2})""")

@@ -23,7 +23,7 @@ Current version: **0.19.0**. See [CHANGELOG.md](CHANGELOG.md) for the history.
 **Actions** (all start with `CL:`, so Find Action lists them together)
 - Items: Toggle Done, Star, Pin, Flag or Note; Promote and Demote; Move Up and Down; Duplicate; Cycle List Type; Set or Remove Colour Label
 - Sections: Mark All Done or Undone, Archive Done Items, Renumber Items, Sort A to Z or Z to A, Convert Bullets to Numbered and back, Freeze and Unfreeze
-- Navigation: Go to Section, Filter by Tag, Jump to Next or Previous Header
+- Navigation: Go to Section, Filter by Tag, Jump to Next or Previous Header, Show Dependency Graph
 - Daily notes: Open Daily Note (Tools menu), Send to Daily Note
 - Templates: Insert Template, Save Section as Template; Import, Export and Delete (Tools menu)
 - Sets: tag a heading `#set` to warn when an item is in two of its lists and show totals after it; Move Item to List
@@ -39,7 +39,7 @@ Owner: IDE Plugins (Chevron Lists) · Status: active · Updated: 2026-11-30
 - [x] Editing parity for API-key setup, nested promote/demote and colour-theme selection (#87)
 - [x] Viewing parity for focus dimming and browser reading mode (#88)
 - [x] Freeze Section parity with a save-time warning and Unfreeze action (#89)
-- [ ] Cross-editor parity audit with regression tests for remaining command gaps
+- [x] Cross-editor parity audit and visual dependency graph (#90)
 
 ## Later
 - Keep both extensions compatible with each new IDE release and verify staged artifacts before Lewis uploads them.
