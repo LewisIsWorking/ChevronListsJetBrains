@@ -42,7 +42,7 @@ private fun showTip(project: Project, index: Int) {
             // Runs in the focused editor's context, so editor actions act where the caret is
             DataManager.getInstance().getDataContextFromFocusAsync().onSuccess { dataContext ->
                 val event = AnActionEvent.createFromAnAction(action, null, ActionPlaces.UNKNOWN, dataContext)
-                action.actionPerformed(event)
+                ActionManager.getInstance().tryToExecute(action, event, null, ActionPlaces.UNKNOWN, true)
             }
         })
     }

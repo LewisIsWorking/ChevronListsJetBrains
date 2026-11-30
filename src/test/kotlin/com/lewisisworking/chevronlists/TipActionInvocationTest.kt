@@ -6,6 +6,7 @@ package com.lewisisworking.chevronlists
 
 import org.junit.Test
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import java.io.File
 
 class TipActionInvocationTest {
@@ -16,6 +17,10 @@ class TipActionInvocationTest {
         assertFalse(
             "TipOfDay must invoke actions through the IntelliJ action system, not AnAction.actionPerformed",
             Regex("""\baction\.actionPerformed\s*\(""").containsMatchIn(source)
+        )
+        assertTrue(
+            "TipOfDay must use ActionManager.tryToExecute",
+            source.contains("ActionManager.getInstance().tryToExecute")
         )
     }
 }
