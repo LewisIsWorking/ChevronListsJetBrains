@@ -87,18 +87,23 @@ intellijPlatform {
 // layer (annotator, actions, configurable, completion contributor, the
 // document listener). The pure logic modules were already fully covered.
 //
+// Ratchet updated 2026-11-30 from green main run 46363569578 (89c38d7):
+// LINE 84.66% (5171/6108), BRANCH 70.99% (3455/4867), INSTRUCTION 86.09%
+// (44590/51797). Floors stay below measured values so normal fluctuation does
+// not fail the gate; raise them again as coverage lands.
+//
 // Kover reports LINE and BRANCH natively, so unlike the VS Code repo -- where
 // Bun emits no branch data and istanbul had to be bolted on -- both halves of
 // the policy are measurable out of the box.
 //
 // Kover's CoverageUnit exposes LINE, BRANCH and INSTRUCTION only -- there is no
-// METHOD unit, though the XML report does carry a METHOD counter (37.28% at
-// baseline) if it is ever wanted for reporting.
+// METHOD unit, though the XML report does carry a METHOD counter (84.25% at
+// this measurement) if it is ever wanted for reporting.
 //
 // TARGET for every bound: 100.
-val coverageFloorLine        = 42
-val coverageFloorBranch      = 45
-val coverageFloorInstruction = 50
+val coverageFloorLine        = 84
+val coverageFloorBranch      = 70
+val coverageFloorInstruction = 86
 
 kover {
     reports {
