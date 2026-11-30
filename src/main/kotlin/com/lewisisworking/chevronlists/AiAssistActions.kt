@@ -8,9 +8,6 @@
 package com.lewisisworking.chevronlists
 
 import com.intellij.codeInsight.hint.HintManager
-import com.intellij.credentialStore.CredentialAttributes
-import com.intellij.credentialStore.generateServiceName
-import com.intellij.ide.passwordSafe.PasswordSafe
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.CommonDataKeys
 import com.intellij.openapi.command.WriteCommandAction
@@ -18,29 +15,11 @@ import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.editor.RangeMarker
 import com.intellij.openapi.progress.ProgressIndicator
 import com.intellij.openapi.progress.Task
-import com.intellij.openapi.ui.DialogWrapper
 import com.intellij.openapi.ui.Messages
 import com.intellij.openapi.util.TextRange
-import com.intellij.ui.CheckBoxList
-import com.intellij.ui.components.JBScrollPane
 import com.intellij.util.io.HttpRequests
-import com.intellij.util.ui.JBUI
 import java.io.IOException
 import java.net.HttpURLConnection
-import javax.swing.JComponent
-
-/** The Anthropic API key, kept in the IDE's password safe rather than in settings XML */
-object AnthropicApiKey {
-    private val attributes get() = CredentialAttributes(generateServiceName("Chevron Lists", "Anthropic API key"))
-
-    /** The stored key, or blank. May be slow (OS keychain): keep it off the EDT where possible */
-    var stored: String
-        get() = PasswordSafe.instance.getPassword(attributes) ?: ""
-        set(value) = PasswordSafe.instance.setPassword(attributes, value.trim().ifEmpty { null })
-
-    /** The key to use: the stored one, else ANTHROPIC_API_KEY, else null */
-    fun resolve(): String? = stored.ifBlank { System.getenv("ANTHROPIC_API_KEY") ?: "" }.ifBlank { null }
-}
 
 /** Thrown with a message fit to show the user */
 class AiAssistException(message: String) : Exception(message)
@@ -198,21 +177,4 @@ class RewriteItemAction : MarkdownEditorAction(
             marker.dispose()
         }
     }
-}
-
-/** Every suggestion, ticked; the user unticks the ones not wanted */
-private class SuggestionsDialog(editor: Editor, private val suggestions: List<String>) : DialogWrapper(editor.project) {
-    private val list = CheckBoxList<String>().apply { suggestions.forEach { addItem(it, it, true) } }
-
-    init {
-        title = "Claude's Suggestions"
-        setOKButtonText("Add")
-        init()
-    }
-
-    override fun createCenterPanel(): JComponent = JBScrollPane(list).apply { preferredSize = JBUI.size(420, 200) }
-
-    /** Shows the dialog; the ticked suggestions, or none when cancelled */
-    fun pick(): List<String> =
-        if (showAndGet()) suggestions.filterIndexed { i, _ -> list.isItemSelected(i) } else emptyList()
 }

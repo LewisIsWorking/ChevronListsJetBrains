@@ -9,7 +9,7 @@ A JetBrains port of the [Chevron Lists VS Code extension](https://marketplace.vi
 
 ## Features
 
-Current version: **0.17.0**. See [CHANGELOG.md](CHANGELOG.md) for the history.
+Current version: **0.19.0**. See [CHANGELOG.md](CHANGELOG.md) for the history.
 
 **In the editor**
 - Syntax highlighting for chevron lines (`>`, `>>`, `>>>`), with colours set under Settings > Editor > Color Scheme
@@ -17,6 +17,7 @@ Current version: **0.17.0**. See [CHANGELOG.md](CHANGELOG.md) for the history.
 - Numbering fixed as you type, and Enter continues the list
 - Sections fold, showing the header and item count
 - Pasting several lines into an item makes each line its own item
+- Optional inlay hints for item age, section summaries, checklist progress and word-goal progress, toggled under Settings > Editor > Inlay Hints
 - `#tag` completion
 
 **Actions** (all start with `CL:`, so Find Action lists them together)
@@ -30,10 +31,18 @@ Current version: **0.17.0**. See [CHANGELOG.md](CHANGELOG.md) for the history.
 
 ## Roadmap
 
-Still to port from the VS Code extension:
-1. AI assist integration
-2. Kanban view
-3. Statistics
+Owner: IDE Plugins (Chevron Lists) · Status: active · Updated: 2026-11-30
+
+## Tracker
+- [x] JB-native inlay hints for item age, section summaries, checklist progress and word goals (#85)
+- [x] Navigation parity for item-count badges, nesting breakdown, tips and pinned sections (#86)
+- [x] Editing parity for API-key setup, nested promote/demote and colour-theme selection (#87)
+- [ ] Viewing parity for focus dimming and browser reading mode
+- [ ] Freeze Section parity with a save-time warning and Unfreeze action
+- [ ] Cross-editor parity audit with regression tests for remaining command gaps
+
+## Later
+- Keep both extensions compatible with each new IDE release and verify staged artifacts before Lewis uploads them.
 
 ## Development
 
