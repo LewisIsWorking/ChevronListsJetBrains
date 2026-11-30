@@ -7,7 +7,6 @@
  */
 package com.lewisisworking.chevronlists
 
-import com.intellij.ide.DataManager
 import com.intellij.ide.util.PropertiesComponent
 import com.intellij.notification.NotificationAction
 import com.intellij.notification.NotificationGroupManager
@@ -16,7 +15,6 @@ import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.actionSystem.ActionPlaces
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
-import com.intellij.openapi.actionSystem.ex.ActionUtil
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.startup.ProjectActivity
 
@@ -40,12 +38,8 @@ private fun showTip(project: Project, index: Int) {
     if (tip.actionId != null) {
         notification.addAction(NotificationAction.createSimpleExpiring("Try It") {
             val action = ActionManager.getInstance().getAction(tip.actionId) ?: return@createSimpleExpiring
-            // Runs in the focused editor's context, so editor actions act where the caret is
-            DataManager.getInstance().getDataContextFromFocusAsync().onSuccess { dataContext ->
-                val event = AnActionEvent.createFromAnAction(action, null, ActionPlaces.UNKNOWN, dataContext)
-                ActionUtil.updateAction(action, event)
-                ActionUtil.performAction(action, event)
-            }
+            // Uses the focused DataContext and the normal action update/perform path.
+            ActionManager.getInstance().tryToExecute(action, null, null, ActionPlaces.UNKNOWN, true)
         })
     }
     notification.addAction(NotificationAction.createSimpleExpiring("Next Tip") {
