@@ -40,6 +40,10 @@ Owner: IDE Plugins (Chevron Lists) · Status: active · Updated: 2026-11-30
 - [x] Viewing parity for focus dimming and browser reading mode (#88)
 - [x] Freeze Section parity with a save-time warning and Unfreeze action (#89)
 - [x] Cross-editor parity audit and visual dependency graph (#90)
+- [x] Raise Kover coverage floors to the latest green-main measured baseline (#91)
+- [ ] Update IntelliJ Platform compile target when a newer stable IDE is verified green by CI
+- [ ] Review Gradle and plugin dependency updates when CI annotations flag them
+- [ ] Keep staged JB and VS Code artifacts refreshed from latest green default-branch CI before Lewis upload
 
 ## Later
 - Keep both extensions compatible with each new IDE release and verify staged artifacts before Lewis uploads them.
