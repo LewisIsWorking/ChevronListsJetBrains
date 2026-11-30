@@ -35,7 +35,7 @@ Owner: IDE Plugins (Chevron Lists) · Status: active · Updated: 2026-11-30
 
 ## Tracker
 - [x] JB-native inlay hints for item age, section summaries, checklist progress and word goals (#85)
-- [ ] Navigation parity for item-count badges, nesting breakdown, tips and pinned sections
+- [x] Navigation parity for item-count badges, nesting breakdown, tips and pinned sections (#86)
 - [ ] Editing parity for API-key setup, nested promote/demote and colour-theme selection
 - [ ] Viewing parity for focus dimming and browser reading mode
 - [ ] Freeze Section parity with a save-time warning and Unfreeze action
