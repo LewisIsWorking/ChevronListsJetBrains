@@ -37,7 +37,7 @@ Owner: IDE Plugins (Chevron Lists) · Status: active · Updated: 2026-11-30
 - [x] JB-native inlay hints for item age, section summaries, checklist progress and word goals (#85)
 - [x] Navigation parity for item-count badges, nesting breakdown, tips and pinned sections (#86)
 - [x] Editing parity for API-key setup, nested promote/demote and colour-theme selection (#87)
-- [ ] Viewing parity for focus dimming and browser reading mode
+- [x] Viewing parity for focus dimming and browser reading mode (#88)
 - [ ] Freeze Section parity with a save-time warning and Unfreeze action
 - [ ] Cross-editor parity audit with regression tests for remaining command gaps
 
