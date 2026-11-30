@@ -17,6 +17,6 @@ class FocusDimLifecycleTest {
         assertTrue("Focus mode must stop on editor release", source.contains("override fun editorReleased"))
         val pluginXml = File("src/main/resources/META-INF/plugin.xml").readText()
         assertTrue("Focus mode listener must be registered", pluginXml.contains("com.lewisisworking.chevronlists.FocusDimController"))
-        assertTrue("Focus mode listener must use the editor factory topic", pluginXml.contains("com.intellij.openapi.editor.EditorFactoryListener"))
+        assertTrue("Focus mode listener must use the editor factory topic", pluginXml.contains("com.intellij.openapi.editor.event.EditorFactoryListener"))
     }
 }

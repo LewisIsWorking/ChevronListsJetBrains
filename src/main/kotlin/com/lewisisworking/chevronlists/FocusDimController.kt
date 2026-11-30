@@ -8,10 +8,10 @@ package com.lewisisworking.chevronlists
 
 import com.intellij.codeInsight.hint.HintManager
 import com.intellij.openapi.editor.Editor
-import com.intellij.openapi.editor.EditorFactory
-import com.intellij.openapi.editor.EditorFactoryListener
 import com.intellij.openapi.editor.event.CaretEvent
 import com.intellij.openapi.editor.event.CaretListener
+import com.intellij.openapi.editor.event.EditorFactoryEvent
+import com.intellij.openapi.editor.event.EditorFactoryListener
 import com.intellij.openapi.editor.markup.HighlighterLayer
 import com.intellij.openapi.editor.markup.HighlighterTargetArea
 import com.intellij.openapi.editor.markup.RangeHighlighter
@@ -22,7 +22,7 @@ import java.awt.Font
 class FocusDimController : EditorFactoryListener {
     private data class Session(val listener: CaretListener, val dimmed: MutableList<RangeHighlighter>)
 
-    override fun editorReleased(factory: EditorFactory, editor: Editor) = stop(editor, false)
+    override fun editorReleased(event: EditorFactoryEvent) = stop(event.editor, false)
 
     companion object {
         private val sessions = mutableMapOf<Editor, Session>()
