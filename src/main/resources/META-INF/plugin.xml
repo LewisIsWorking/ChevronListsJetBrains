@@ -127,6 +127,8 @@
     </extensions>
 
     <applicationListeners>
+        <listener class="com.lewisisworking.chevronlists.FocusDimController"
+                  topic="com.intellij.openapi.editor.EditorFactoryListener"/>
         <listener class="com.lewisisworking.chevronlists.LockedSectionSaveListener"
                   topic="com.intellij.openapi.fileEditor.FileDocumentManagerListener"/>
     </applicationListeners>

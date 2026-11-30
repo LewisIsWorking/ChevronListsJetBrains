@@ -8,6 +8,8 @@ package com.lewisisworking.chevronlists
 
 import com.intellij.codeInsight.hint.HintManager
 import com.intellij.openapi.editor.Editor
+import com.intellij.openapi.editor.EditorFactory
+import com.intellij.openapi.editor.EditorFactoryListener
 import com.intellij.openapi.editor.event.CaretEvent
 import com.intellij.openapi.editor.event.CaretListener
 import com.intellij.openapi.editor.markup.HighlighterLayer
@@ -17,8 +19,10 @@ import com.intellij.openapi.editor.markup.TextAttributes
 import com.intellij.ui.ColorUtil
 import java.awt.Font
 
-class FocusDimController {
+class FocusDimController : EditorFactoryListener {
     private data class Session(val listener: CaretListener, val dimmed: MutableList<RangeHighlighter>)
+
+    override fun editorReleased(factory: EditorFactory, editor: Editor) = stop(editor, false)
 
     companion object {
         private val sessions = mutableMapOf<Editor, Session>()
@@ -42,8 +46,8 @@ class FocusDimController {
 
         fun stop(editor: Editor, tell: Boolean) {
             val session = sessions.remove(editor) ?: return
-            editor.caretModel.removeCaretListener(session.listener)
             if (!editor.isDisposed) {
+                editor.caretModel.removeCaretListener(session.listener)
                 val markup = editor.markupModel
                 session.dimmed.forEach { highlighter ->
                     try { markup.removeHighlighter(highlighter) } catch (_: IllegalStateException) { }
