@@ -17,6 +17,8 @@ on:
     branches: [ main ]
   # Trigger the workflow on any pull request
   pull_request:
+  # Dispatched by opencode-auto-merge.yml after it merges: a GITHUB_TOKEN merge starts no push run.
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
