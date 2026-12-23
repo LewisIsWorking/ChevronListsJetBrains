@@ -36,39 +36,6 @@
         <p>Source code, issue tracker, and contributions: <a href="https://github.com/LewisIsWorking/ChevronListsJetBrains">github.com/LewisIsWorking/ChevronListsJetBrains</a></p>
     ]]></description>
 
-    <change-notes><![CDATA[
-        <h3>0.7.0</h3>
-        <ul>
-          <li>Added <b>CL: Toggle Star</b> (⭐), <b>Toggle Pin</b> (📌), <b>Toggle Flag</b> (🚩), and <b>Toggle Note</b> (📝) actions.</li>
-          <li>Markers can coexist on the same item; multi-line selection toggles all items in the range.</li>
-        </ul>
-        <h3>0.6.0</h3>
-        <ul>
-          <li>Added <b>CL: Toggle Done</b> (<code>Ctrl+Alt+D</code>) action with multi-line selection support.</li>
-        </ul>
-        <h3>0.5.0</h3>
-        <ul>
-          <li>Added auto-fix numbering as you type (250ms debounce, on by default).</li>
-          <li>Renamed dropdown labels to <b>Bullet list (&gt;&gt; -)</b> and <b>Numbered list (&gt;&gt; 1.)</b>.</li>
-        </ul>
-        <h3>0.4.0</h3>
-        <ul>
-          <li>Added a settings panel under <code>Settings &rarr; Tools &rarr; Chevron Lists</code>.</li>
-        </ul>
-        <h3>0.3.0</h3>
-        <ul>
-          <li>Enter key continues chevron lists automatically; empty items break out of the list.</li>
-        </ul>
-        <h3>0.2.0</h3>
-        <ul>
-          <li>Diagnostics for broken numbered sequences and empty sections.</li>
-        </ul>
-        <h3>0.1.0</h3>
-        <ul>
-          <li>Initial release: chevron syntax highlighting, duplicate-header and duplicate-subheading warnings.</li>
-        </ul>
-    ]]></change-notes>
-
     <depends>com.intellij.modules.platform</depends>
     <depends>org.intellij.plugins.markdown</depends>
 
