@@ -52,11 +52,27 @@ dependencies {
 // This plugin uses only stable, long-standing extension points (annotator,
 // enterHandlerDelegate, completion.contributor, applicationConfigurable,
 // postStartupActivity, colorSettingsPage), so an open bound is low risk.
+changelog {
+    unreleasedTerm = "[Unreleased]"
+}
+
+val changelog = project.changelog          // above intellijPlatform { }, for the configuration cache
+val pluginVersion = project.version.toString()
+
 intellijPlatform {
     pluginConfiguration {
         ideaVersion {
             sinceBuild  = "243"
             untilBuild  = provider { null }
+        }
+
+        changeNotes = providers.provider {
+            with(changelog) {
+                renderItem(
+                    get(pluginVersion).withHeader(false).withEmptySections(false),
+                    org.jetbrains.changelog.Changelog.OutputType.HTML,
+                )
+            }
         }
     }
 
